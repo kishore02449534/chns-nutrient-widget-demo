@@ -1,4 +1,220 @@
 window.USDA_REFERENCE = {
+  "168608": {
+    "fdcId": 168608,
+    "description": "Beef, grass-fed, ground, raw",
+    "dataType": "SR Legacy",
+    "sourceUrl": "https://fdc.nal.usda.gov/food-details/168608/nutrients",
+    "portions": [
+      {
+        "label": "1 serving",
+        "grams": 85.0,
+        "source": "USDA",
+        "isDefault": false
+      },
+      {
+        "label": "4 oz",
+        "grams": 113.0,
+        "source": "USDA",
+        "isDefault": true
+      },
+      {
+        "label": "100 g",
+        "grams": 100,
+        "source": "standard",
+        "isDefault": false
+      },
+      {
+        "label": "1 oz",
+        "grams": 28.35,
+        "source": "standard",
+        "isDefault": false
+      }
+    ],
+    "nutrients": [
+      {
+        "key": "255",
+        "name": "Moisture",
+        "category": "macro",
+        "per100g": 67.13,
+        "unit": "g"
+      },
+      {
+        "key": "208",
+        "name": "Calories",
+        "category": "macro",
+        "per100g": 198.0,
+        "unit": "kcal"
+      },
+      {
+        "key": "203",
+        "name": "Protein",
+        "category": "macro",
+        "per100g": 19.42,
+        "unit": "g"
+      },
+      {
+        "key": "204",
+        "name": "Total fat",
+        "category": "macro",
+        "per100g": 12.73,
+        "unit": "g"
+      },
+      {
+        "key": "606",
+        "name": "Saturated fat",
+        "category": "macro",
+        "per100g": 5.335,
+        "unit": "g"
+      },
+      {
+        "key": "205",
+        "name": "Carbohydrate",
+        "category": "macro",
+        "per100g": 0.0,
+        "unit": "g"
+      },
+      {
+        "key": "269",
+        "name": "Total sugars",
+        "category": "macro",
+        "per100g": 0.0,
+        "unit": "g"
+      },
+      {
+        "key": "320",
+        "name": "Vitamin A",
+        "category": "vitamin",
+        "per100g": 0.0,
+        "unit": "µg"
+      },
+      {
+        "key": "404",
+        "name": "Thiamin (B1)",
+        "category": "vitamin",
+        "per100g": 0.049,
+        "unit": "mg"
+      },
+      {
+        "key": "405",
+        "name": "Riboflavin (B2)",
+        "category": "vitamin",
+        "per100g": 0.154,
+        "unit": "mg"
+      },
+      {
+        "key": "406",
+        "name": "Niacin (B3)",
+        "category": "vitamin",
+        "per100g": 4.818,
+        "unit": "mg"
+      },
+      {
+        "key": "415",
+        "name": "Vitamin B6",
+        "category": "vitamin",
+        "per100g": 0.355,
+        "unit": "mg"
+      },
+      {
+        "key": "417",
+        "name": "Folate",
+        "category": "vitamin",
+        "per100g": 6.0,
+        "unit": "µg"
+      },
+      {
+        "key": "418",
+        "name": "Vitamin B12",
+        "category": "vitamin",
+        "per100g": 1.97,
+        "unit": "µg"
+      },
+      {
+        "key": "421",
+        "name": "Choline",
+        "category": "vitamin",
+        "per100g": 67.4,
+        "unit": "mg"
+      },
+      {
+        "key": "323",
+        "name": "Vitamin E",
+        "category": "vitamin",
+        "per100g": 0.35,
+        "unit": "mg"
+      },
+      {
+        "key": "430",
+        "name": "Vitamin K",
+        "category": "vitamin",
+        "per100g": 1.1,
+        "unit": "µg"
+      },
+      {
+        "key": "301",
+        "name": "Calcium",
+        "category": "mineral",
+        "per100g": 12.0,
+        "unit": "mg"
+      },
+      {
+        "key": "303",
+        "name": "Iron",
+        "category": "mineral",
+        "per100g": 1.99,
+        "unit": "mg"
+      },
+      {
+        "key": "304",
+        "name": "Magnesium",
+        "category": "mineral",
+        "per100g": 19.0,
+        "unit": "mg"
+      },
+      {
+        "key": "305",
+        "name": "Phosphorus",
+        "category": "mineral",
+        "per100g": 175.0,
+        "unit": "mg"
+      },
+      {
+        "key": "306",
+        "name": "Potassium",
+        "category": "mineral",
+        "per100g": 289.0,
+        "unit": "mg"
+      },
+      {
+        "key": "307",
+        "name": "Sodium",
+        "category": "mineral",
+        "per100g": 68.0,
+        "unit": "mg"
+      },
+      {
+        "key": "309",
+        "name": "Zinc",
+        "category": "mineral",
+        "per100g": 4.55,
+        "unit": "mg"
+      },
+      {
+        "key": "312",
+        "name": "Copper",
+        "category": "mineral",
+        "per100g": 0.063,
+        "unit": "mg"
+      },
+      {
+        "key": "317",
+        "name": "Selenium",
+        "category": "mineral",
+        "per100g": 14.2,
+        "unit": "µg"
+      }
+    ]
+  },
   "168612": {
     "fdcId": 168612,
     "description": "Beef, rib, eye, small end (ribs 10-12), separable lean and fat, trimmed to 0\" fat, choice, raw",

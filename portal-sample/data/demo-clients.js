@@ -1,5 +1,48 @@
 window.CHNS_DEMO_CLIENTS = [
   {
+    "id": "kinloch-farm",
+    "name": "Kinloch Farm",
+    "contact": "demo contact",
+    "projects": [
+      {
+        "id": "kinloch-ground-beef",
+        "productName": "Ground Beef, 1 lb. Pack",
+        "usdaFoodId": "168608",
+        "sampleId": "DEMO-0301",
+        "testDate": "OCT 2026 (placeholder)",
+        "enabledByDefault": true,
+        "results": {
+          "255": 69.14,
+          "208": 194.04,
+          "203": 20.59,
+          "204": 12.09,
+          "606": 5.39,
+          "205": 0.0,
+          "269": 0.0,
+          "320": 0.0,
+          "404": 0.048,
+          "405": 0.163,
+          "406": 4.58,
+          "415": 0.359,
+          "417": 6.3,
+          "418": 1.91,
+          "421": 69.42,
+          "323": 0.343,
+          "430": 1.17,
+          "301": 11.4,
+          "303": 2.01,
+          "304": 19.95,
+          "305": 169.75,
+          "306": 297.67,
+          "307": 66.64,
+          "309": 4.82,
+          "312": 0.06,
+          "317": 14.34
+        }
+      }
+    ]
+  },
+  {
     "id": "example-farm",
     "name": "Example Farm Co. (fictional)",
     "contact": "demo contact",

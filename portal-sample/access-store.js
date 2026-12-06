@@ -24,7 +24,16 @@
   function load() {
     try {
       const saved = JSON.parse(localStorage.getItem(storageKey));
-      if (saved && saved.enabled && saved.tokens && saved.requested) return saved;
+      if (saved && saved.enabled && saved.tokens && saved.requested) {
+        const starter = starterAccess();
+        Object.keys(starter.tokens).forEach((projectId) => {
+          if (!saved.tokens[projectId]) {
+            saved.tokens[projectId] = starter.tokens[projectId];
+            saved.enabled[projectId] = true;
+          }
+        });
+        return saved;
+      }
     } catch (error) {
       return starterAccess();
     }
