@@ -1,4 +1,3 @@
-// Fictional demo data for UI testing. These are not real CHNS laboratory results.
 window.CHNS_DEMO_DATA = {
   "demo-beef": {
     name: "Ground Beef (Demo Product A, fictional)",

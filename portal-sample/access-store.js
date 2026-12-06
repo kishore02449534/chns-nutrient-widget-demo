@@ -10,7 +10,7 @@
 
   function starterAccess() {
     const access = { enabled: {}, tokens: {}, requested: {} };
-    (window.CHNS_DEMO_CLIENTS || []).forEach((client) => {
+    (window.CHNS_CLIENTS || []).forEach((client) => {
       client.projects.forEach((project) => {
         if (project.enabledByDefault) {
           access.enabled[project.id] = true;

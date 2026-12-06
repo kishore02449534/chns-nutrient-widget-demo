@@ -67,6 +67,13 @@ window.USDA_REFERENCE = {
         "unit": "g"
       },
       {
+        "key": "601",
+        "name": "Cholesterol",
+        "category": "macro",
+        "per100g": 62.0,
+        "unit": "mg"
+      },
+      {
         "key": "205",
         "name": "Carbohydrate",
         "category": "macro",
@@ -83,6 +90,13 @@ window.USDA_REFERENCE = {
       {
         "key": "320",
         "name": "Vitamin A",
+        "category": "vitamin",
+        "per100g": 0.0,
+        "unit": "µg"
+      },
+      {
+        "key": "321",
+        "name": "Beta carotene",
         "category": "vitamin",
         "per100g": 0.0,
         "unit": "µg"
@@ -117,7 +131,7 @@ window.USDA_REFERENCE = {
       },
       {
         "key": "417",
-        "name": "Folate",
+        "name": "Folate (B9)",
         "category": "vitamin",
         "per100g": 6.0,
         "unit": "µg"
@@ -277,6 +291,13 @@ window.USDA_REFERENCE = {
         "unit": "g"
       },
       {
+        "key": "601",
+        "name": "Cholesterol",
+        "category": "macro",
+        "per100g": 68.0,
+        "unit": "mg"
+      },
+      {
         "key": "205",
         "name": "Carbohydrate",
         "category": "macro",
@@ -320,7 +341,7 @@ window.USDA_REFERENCE = {
       },
       {
         "key": "417",
-        "name": "Folate",
+        "name": "Folate (B9)",
         "category": "vitamin",
         "per100g": 5.0,
         "unit": "µg"
@@ -489,6 +510,13 @@ window.USDA_REFERENCE = {
         "unit": "g"
       },
       {
+        "key": "601",
+        "name": "Cholesterol",
+        "category": "macro",
+        "per100g": 372.0,
+        "unit": "mg"
+      },
+      {
         "key": "205",
         "name": "Carbohydrate",
         "category": "macro",
@@ -507,6 +535,13 @@ window.USDA_REFERENCE = {
         "name": "Vitamin A",
         "category": "vitamin",
         "per100g": 160.0,
+        "unit": "µg"
+      },
+      {
+        "key": "321",
+        "name": "Beta carotene",
+        "category": "vitamin",
+        "per100g": 0.0,
         "unit": "µg"
       },
       {
@@ -539,7 +574,7 @@ window.USDA_REFERENCE = {
       },
       {
         "key": "417",
-        "name": "Folate",
+        "name": "Folate (B9)",
         "category": "vitamin",
         "per100g": 47.0,
         "unit": "µg"
@@ -706,6 +741,13 @@ window.USDA_REFERENCE = {
         "unit": "g"
       },
       {
+        "key": "601",
+        "name": "Cholesterol",
+        "category": "macro",
+        "per100g": 71.0,
+        "unit": "mg"
+      },
+      {
         "key": "205",
         "name": "Carbohydrate",
         "category": "macro",
@@ -724,6 +766,13 @@ window.USDA_REFERENCE = {
         "name": "Vitamin A",
         "category": "vitamin",
         "per100g": 4.0,
+        "unit": "µg"
+      },
+      {
+        "key": "321",
+        "name": "Beta carotene",
+        "category": "vitamin",
+        "per100g": 0.0,
         "unit": "µg"
       },
       {
@@ -756,7 +805,7 @@ window.USDA_REFERENCE = {
       },
       {
         "key": "417",
-        "name": "Folate",
+        "name": "Folate (B9)",
         "category": "vitamin",
         "per100g": 7.0,
         "unit": "µg"

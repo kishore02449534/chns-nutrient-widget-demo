@@ -33,13 +33,13 @@
   async function loadDependencies() {
     loadStylesheet(`${baseUrl}panel.css`);
     loadStylesheet(`${baseUrl}embed.css`);
-    for (const file of ['data/usda-reference.js', 'data/demo-clients.js', 'access-store.js', 'nutrient-panel.js']) {
+    for (const file of ['data/usda-reference.js', 'data/clients.js', 'access-store.js', 'nutrient-panel.js']) {
       await loadScript(baseUrl + file);
     }
   }
 
   function findProduct() {
-    for (const client of window.CHNS_DEMO_CLIENTS || []) {
+    for (const client of window.CHNS_CLIENTS || []) {
       const project = client.projects.find((item) => item.id === productId);
       if (project) return { client, project };
     }
@@ -65,10 +65,17 @@
         <span class="chns-embed-mark"><img src="${escapeHtml(markSrc)}" alt="Utah State University"></span>
         <span class="chns-embed-text">
           <span class="chns-embed-line1">Tested by CHNS in <span class="chns-embed-pill">${escapeHtml(testMonth)}</span></span>
-          <span class="chns-embed-line2">${food.nutrients.length} nutrients measured <span aria-hidden="true">→</span></span>
+          <span class="chns-embed-line2">${window.NutrientPanel.countRows(match.project, food)} nutrients measured <span aria-hidden="true">→</span></span>
         </span>
       </button>`;
     return container.querySelector('button');
+  }
+
+  function shareLink() {
+    const url = new URL(window.location.href);
+    url.searchParams.set('chns-widget', productId);
+    url.hash = '';
+    return url.toString();
   }
 
   function openDialog(match, trigger) {
@@ -84,7 +91,7 @@
     document.body.classList.add('chns-embed-scroll-lock');
 
     window.NutrientPanel.render(overlay.querySelector('.chns-embed-panel'), {
-      client: match.client, project: match.project, food, locked: false, wordmarkSrc,
+      client: match.client, project: match.project, food, locked: false, wordmarkSrc, shareUrl: shareLink(),
     });
 
     const dialog = overlay.querySelector('.chns-embed-dialog');
@@ -135,6 +142,7 @@
     if (container.querySelector('.chns-embed-badge')) return;
     const badge = createBadge(container, match);
     badge.addEventListener('click', () => openDialog(match, badge));
+    if (new URLSearchParams(window.location.search).get('chns-widget') === productId) openDialog(match, badge);
   }
 
   async function start() {

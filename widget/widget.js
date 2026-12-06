@@ -1,13 +1,9 @@
-// CHNS nutrient analysis widget (UI prototype, demo data only).
-// Add <div data-chns-widget data-product-id="..."> to a page and load this script.
-
 (() => {
   if (window.chnsWidgetLoaded) return;
   window.chnsWidgetLoaded = true;
 
   const products = window.CHNS_DEMO_DATA || {};
 
-  // Logo paths are resolved from this script's URL so the widget works from any page.
   const scriptUrl = document.currentScript ? document.currentScript.src : '';
   const baseUrl = scriptUrl.replace(/widget\/widget\.js.*$/, '');
   const markSrc = `${baseUrl}assets/usu/u-state-logo.svg`;
@@ -48,7 +44,6 @@
     })[ch]);
   }
 
-  // "Ground Beef (Demo Product A, fictional)" -> { title: "Ground Beef", note: "Demo Product A, fictional" }
   function splitProductName(name) {
     const match = /^(.*?)\s*\((.*)\)\s*$/.exec(name);
     return match ? { title: match[1], note: match[2] } : { title: name, note: '' };
@@ -176,7 +171,6 @@
 
     ui.closeButton.addEventListener('click', closeDialog);
     overlay.addEventListener('keydown', handleKeydown);
-    // Close when the dimmed area is clicked, but not when a click starts inside the dialog.
     overlay.addEventListener('mousedown', (event) => {
       if (event.target === overlay) closeDialog();
     });
@@ -200,7 +194,6 @@
         renderResults();
       });
     });
-    // The empty-state button is re-rendered each time, so listen on its parent.
     ui.results.addEventListener('click', (event) => {
       if (event.target.closest('.chns-empty-reset')) {
         resetFilters();
@@ -335,7 +328,6 @@
     }
     if (event.key !== 'Tab') return;
 
-    // Keep keyboard focus inside the dialog while it is open.
     const focusable = getFocusableElements();
     if (focusable.length === 0) return;
 

@@ -4,9 +4,10 @@
     { id: 'vitamin', label: 'Vitamins' },
     { id: 'mineral', label: 'Minerals' },
     { id: 'macro', label: 'Macronutrients' },
+    { id: 'fat', label: 'Fatty Acids' },
   ];
 
-  const categoryNames = { vitamin: 'Vitamin', mineral: 'Mineral', macro: 'Macronutrient' };
+  const categoryNames = { vitamin: 'Vitamin', mineral: 'Mineral', macro: 'Macronutrient', fat: 'Fatty acid' };
   const visibleRowsWhenLocked = 4;
 
   function escapeHtml(value) {
@@ -32,27 +33,73 @@
     return index === -1 ? 0 : index;
   }
 
-  function render(container, { client, project, food, locked, wordmarkSrc }) {
+  function buildRows(project, food) {
+    const measuredRows = food.nutrients
+      .filter((nutrient) => project.results[nutrient.key] !== undefined)
+      .map((nutrient) => ({ ...nutrient, measured: project.results[nutrient.key], fixed: false }));
+    const extraRows = (project.extraNutrients || [])
+      .map((extra) => ({ ...extra, measured: extra.value }));
+    return measuredRows.concat(extraRows);
+  }
+
+  const shareIcon = '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l5 5l-5 5"/><path d="M20 10H10a6 6 0 0 0 -6 6v3"/></svg>';
+
+  function historyMarkup(project) {
+    const history = project.history || [];
+    const oldest = history[history.length - 1];
+    const items = history.map((entry) => `
+      <li>
+        <span class="panel-timeline-date">${escapeHtml(entry.date)}</span>
+        <span class="panel-timeline-text">${escapeHtml(entry.text)}</span>
+      </li>`).join('');
+    return `
+      <div class="panel-history" hidden>
+        <button type="button" class="panel-back"><span aria-hidden="true">‹</span> Back</button>
+        <h3 class="panel-title">Testing History</h3>
+        <p class="panel-history-intro">${escapeHtml(project.productName)} has been tested ${history.length} times since ${escapeHtml(oldest ? oldest.date : '')}.</p>
+        <ol class="panel-timeline">${items}</ol>
+      </div>`;
+  }
+
+  function testedMarkup(project) {
+    if (!project.testedOn) return '';
+    const hasTimeline = (project.history || []).length > 1;
+    const text = `Last tested ${escapeHtml(project.testedOn)}`;
+    return `<div class="panel-tested">${hasTimeline ? `<button type="button" class="panel-history-link">${text}</button>` : `<span>${text}</span>`}</div>`;
+  }
+
+  function render(container, { client, project, food, locked, wordmarkSrc, shareUrl }) {
     const state = { category: 'all', query: '', portionIndex: defaultPortionIndex(food) };
+    const allRows = buildRows(project, food);
+    const shownCategories = categories.filter((category) => category.id === 'all' || allRows.some((row) => row.category === category.id));
+    const hasFixedRows = allRows.some((row) => row.fixed);
+    const banner = project.isRealResult
+      ? ''
+      : '<div class="panel-demo-banner">DEMO: Not real CHNS laboratory results</div>';
+    const subtitle = project.isRealResult
+      ? `${escapeHtml(client.name)} · ${escapeHtml(project.sampleLabel)} · Tested ${escapeHtml(project.testedOn)}`
+      : `${escapeHtml(client.name)} · Sample ${escapeHtml(project.sampleId)} · ${escapeHtml(project.testDate)}`;
+    const statusText = project.isRealResult ? 'Preview, not yet published' : 'Demo / Not verified';
 
     const portionOptions = food.portions
       .map((portion, index) => `<option value="${index}">${escapeHtml(portionText(portion))}</option>`)
       .join('');
 
-    const categoryButtons = categories
+    const categoryButtons = shownCategories
       .map((category) => `<button type="button" class="panel-tab" data-category="${category.id}" aria-pressed="false">${category.label}</button>`)
       .join('');
 
     container.innerHTML = `
       <div class="panel">
         <div class="panel-header">
+          ${shareUrl ? `<button type="button" class="panel-share" aria-label="Share these results">${shareIcon}</button><span class="panel-share-status" aria-live="polite"></span>` : ''}
           <img class="panel-wordmark" src="${escapeHtml(wordmarkSrc)}" alt="Utah State University">
           <span class="panel-header-sub">Center for Human Nutrition Studies</span>
         </div>
-        <div class="panel-demo-banner">DEMO: Not real CHNS laboratory results</div>
+        ${banner}
         <div class="panel-body">
           <h3 class="panel-title">${escapeHtml(project.productName)}</h3>
-          <p class="panel-subtitle">${escapeHtml(client.name)} · Sample ${escapeHtml(project.sampleId)} · ${escapeHtml(project.testDate)}</p>
+          <p class="panel-subtitle">${subtitle}</p>
 
           <div class="panel-serving">
             <label for="serving-${project.id}">Serving size</label>
@@ -64,24 +111,26 @@
 
           <div class="panel-search-row">
             <label for="search-${project.id}" class="visually-hidden">Search nutrients</label>
-            <input id="search-${project.id}" class="panel-search" type="search" placeholder="Search nutrients, e.g. iron" autocomplete="off">
+            <input id="search-${project.id}" class="panel-search" type="search" placeholder="Search nutrients, e.g. protein" autocomplete="off">
             <button type="button" class="panel-reset">Reset</button>
           </div>
 
           <p class="panel-count" aria-live="polite"></p>
           <div class="panel-results"></div>
+          ${testedMarkup(project)}
 
           <p class="panel-source">
-            USDA reference: <a href="${escapeHtml(food.sourceUrl)}" target="_blank" rel="noopener">${escapeHtml(food.description)}</a>
-            (FoodData Central, FDC ID ${escapeHtml(food.fdcId)}).
-            Comparison only. A difference is not a quality rating.
+            Values are measured by CHNS. Serving sizes come from
+            <a href="${escapeHtml(food.sourceUrl)}" target="_blank" rel="noopener">USDA FoodData Central</a>.
+            ${hasFixedRows ? 'Fatty acid values are shares of total fat, so they stay the same for every serving size.' : ''}
           </p>
 
           <div class="panel-approval">
-            <div><span class="panel-approval-label">Approval status</span> <span class="panel-status">Demo / Not verified</span></div>
+            <div><span class="panel-approval-label">Approval status</span> <span class="panel-status">${statusText}</span></div>
             <div class="panel-signature">Signature placeholder</div>
           </div>
         </div>
+        ${historyMarkup(project)}
       </div>`;
 
     const elements = {
@@ -94,6 +143,43 @@
     };
 
     elements.servingSelect.value = String(state.portionIndex);
+
+    const mainBody = container.querySelector('.panel-body');
+    const historyView = container.querySelector('.panel-history');
+    const historyLink = container.querySelector('.panel-history-link');
+    const backButton = container.querySelector('.panel-back');
+
+    if (historyLink) {
+      historyLink.addEventListener('click', () => {
+        mainBody.hidden = true;
+        historyView.hidden = false;
+        backButton.focus();
+      });
+      backButton.addEventListener('click', () => {
+        historyView.hidden = true;
+        mainBody.hidden = false;
+        historyLink.focus();
+      });
+    }
+
+    const shareButton = container.querySelector('.panel-share');
+    if (shareButton) {
+      const shareStatus = container.querySelector('.panel-share-status');
+      shareButton.addEventListener('click', async () => {
+        const shareData = { title: `${project.productName} nutrient results`, url: shareUrl };
+        if (navigator.share) {
+          navigator.share(shareData).catch(() => {});
+          return;
+        }
+        try {
+          await navigator.clipboard.writeText(shareUrl);
+          shareStatus.textContent = 'Link copied';
+        } catch (error) {
+          shareStatus.textContent = 'Could not copy link';
+        }
+        setTimeout(() => { shareStatus.textContent = ''; }, 2500);
+      });
+    }
 
     elements.servingSelect.addEventListener('change', () => {
       state.portionIndex = Number(elements.servingSelect.value);
@@ -122,13 +208,13 @@
       const portion = food.portions[state.portionIndex];
       const scale = portion.grams / 100;
       const query = state.query.trim().toLowerCase();
-      const categoryLabel = categories.find((category) => category.id === state.category).label;
+      const categoryLabel = shownCategories.find((category) => category.id === state.category).label;
 
       elements.tabs.forEach((tab) => {
         tab.setAttribute('aria-pressed', String(tab.dataset.category === state.category));
       });
 
-      const inCategory = food.nutrients.filter((nutrient) => state.category === 'all' || nutrient.category === state.category);
+      const inCategory = allRows.filter((nutrient) => state.category === 'all' || nutrient.category === state.category);
       const matches = inCategory.filter((nutrient) => nutrient.name.toLowerCase().includes(query));
 
       elements.count.textContent = `Showing ${matches.length} of ${inCategory.length} in ${categoryLabel}, per ${portionText(portion)}`;
@@ -140,15 +226,13 @@
 
       const rows = matches.map((nutrient, index) => {
         const hidden = locked && index >= visibleRowsWhenLocked;
-        const measured = project.results[nutrient.key];
-        const measuredText = measured === undefined ? 'N/A' : formatAmount(measured * scale);
-        const referenceText = formatAmount(nutrient.per100g * scale);
+        const rowScale = nutrient.fixed ? 1 : scale;
+        const measuredText = formatAmount(nutrient.measured * rowScale);
         const tag = state.category === 'all' ? `<span class="panel-tag">${categoryNames[nutrient.category]}</span>` : '';
         return `
           <tr class="${hidden ? 'is-hidden' : ''}" ${hidden ? 'aria-hidden="true"' : ''}>
             <td>${escapeHtml(nutrient.name)}${tag}</td>
             <td class="panel-number">${hidden ? '00.0' : measuredText}</td>
-            <td class="panel-number panel-reference">${hidden ? '00.0' : referenceText}</td>
             <td class="panel-unit">${escapeHtml(nutrient.unit)}</td>
           </tr>`;
       }).join('');
@@ -167,8 +251,7 @@
             <thead>
               <tr>
                 <th scope="col">Nutrient</th>
-                <th scope="col" class="panel-number">CHNS result</th>
-                <th scope="col" class="panel-number">USDA reference</th>
+                <th scope="col" class="panel-number">Amount</th>
                 <th scope="col" class="panel-unit">Unit</th>
               </tr>
             </thead>
@@ -181,5 +264,9 @@
     renderResults();
   }
 
-  window.NutrientPanel = { render };
+  function countRows(project, food) {
+    return buildRows(project, food).length;
+  }
+
+  window.NutrientPanel = { render, countRows };
 })();
