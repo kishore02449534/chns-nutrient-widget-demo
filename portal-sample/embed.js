@@ -65,7 +65,7 @@
         <span class="chns-embed-mark"><img src="${escapeHtml(markSrc)}" alt="Utah State University"></span>
         <span class="chns-embed-text">
           <span class="chns-embed-line1">Tested by CHNS in <span class="chns-embed-pill">${escapeHtml(testMonth)}</span></span>
-          <span class="chns-embed-line2">${window.NutrientPanel.countRows(match.project, food)} nutrients measured <span aria-hidden="true">→</span></span>
+          <span class="chns-embed-line2">${escapeHtml(window.NutrientPanel.measuredCount(match.project, food))} nutrients measured <span aria-hidden="true">→</span></span>
         </span>
       </button>`;
     return container.querySelector('button');

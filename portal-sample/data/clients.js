@@ -134,8 +134,226 @@ window.CHNS_CLIENTS = [
             "unit": "% of fat",
             "value": 1.1,
             "fixed": true
+          },
+          {
+            "key": "lycopene",
+            "name": "Lycopene",
+            "category": "phyto",
+            "unit": "\u00b5g",
+            "value": 0.0,
+            "fixed": false
+          },
+          {
+            "key": "lutein",
+            "name": "Lutein",
+            "category": "phyto",
+            "unit": "\u00b5g",
+            "value": 0.0,
+            "fixed": false
+          },
+          {
+            "key": "zeaxanthin",
+            "name": "Zeaxanthin",
+            "category": "phyto",
+            "unit": "\u00b5g",
+            "value": 0.0,
+            "fixed": false
+          },
+          {
+            "key": "beta-cryptoxanthin",
+            "name": "Beta cryptoxanthin",
+            "category": "phyto",
+            "unit": "\u00b5g",
+            "value": 0.0,
+            "fixed": false
+          },
+          {
+            "key": "alpha-cryptoxanthin",
+            "name": "Alpha cryptoxanthin",
+            "category": "phyto",
+            "unit": "\u00b5g",
+            "value": 0.0,
+            "fixed": false
+          },
+          {
+            "key": "canthaxanthin",
+            "name": "Canthaxanthin",
+            "category": "phyto",
+            "unit": "\u00b5g",
+            "value": 0.0,
+            "fixed": false
+          },
+          {
+            "key": "astaxanthin",
+            "name": "Astaxanthin",
+            "category": "phyto",
+            "unit": "\u00b5g",
+            "value": 0.0,
+            "fixed": false
+          },
+          {
+            "key": "neoxanthin",
+            "name": "Neoxanthin",
+            "category": "phyto",
+            "unit": "\u00b5g",
+            "value": 0.0,
+            "fixed": false
           }
-        ]
+        ],
+        "measuredGroups": {
+          "Macronutrients": 6,
+          "Vitamins and cofactors": 7,
+          "Phytonutrients": 8,
+          "Fatty acids": 42
+        },
+        "measuredCountLabel": "200+"
+      }
+    ]
+  },
+  {
+    "id": "carter-country-meats",
+    "name": "Carter Country Meats",
+    "projects": [
+      {
+        "id": "carter-ground-beef",
+        "productName": "Ground Beef",
+        "usdaFoodId": "174036",
+        "sampleId": "Ground beef",
+        "sampleLabel": "Ground beef",
+        "testedOn": "July 2026",
+        "history": [
+          {
+            "date": "July 2026",
+            "text": "Tested for nutrient analysis."
+          }
+        ],
+        "testDate": "JUL 2026",
+        "isRealResult": true,
+        "enabledByDefault": true,
+        "results": {
+          "255": 64.86,
+          "208": 179.59,
+          "203": 19.63,
+          "204": 11.23,
+          "601": 67.43,
+          "205": 0.0,
+          "406": 4.823,
+          "415": 0.279,
+          "418": 1.072,
+          "320": 23.103,
+          "323": 0.16,
+          "303": 2.31,
+          "309": 4.36,
+          "306": 292.23,
+          "305": 160.8,
+          "304": 18.96,
+          "307": 48.33
+        },
+        "extraNutrients": [
+          {
+            "key": "ergothioneine",
+            "name": "Ergothioneine",
+            "category": "vitamin",
+            "unit": "mg",
+            "value": 0.039,
+            "fixed": false
+          },
+          {
+            "key": "omega-ratio",
+            "name": "Omega 6 to Omega 3 ratio",
+            "category": "fat",
+            "unit": "ratio",
+            "value": 1.823,
+            "fixed": true
+          },
+          {
+            "key": "omega-3",
+            "name": "Total Omega 3",
+            "category": "fat",
+            "unit": "% of fat",
+            "value": 0.96,
+            "fixed": true
+          },
+          {
+            "key": "omega-6",
+            "name": "Total Omega 6",
+            "category": "fat",
+            "unit": "% of fat",
+            "value": 1.75,
+            "fixed": true
+          },
+          {
+            "key": "sfa",
+            "name": "Saturated fatty acids",
+            "category": "fat",
+            "unit": "% of fat",
+            "value": 50.52,
+            "fixed": true
+          },
+          {
+            "key": "mufa",
+            "name": "Monounsaturated fatty acids",
+            "category": "fat",
+            "unit": "% of fat",
+            "value": 44.09,
+            "fixed": true
+          },
+          {
+            "key": "cla",
+            "name": "CLA (cis 9, trans 11)",
+            "category": "fat",
+            "unit": "% of fat",
+            "value": 0.6,
+            "fixed": true
+          },
+          {
+            "key": "hydroxyphenylacetic",
+            "name": "3-Hydroxyphenylacetic acid",
+            "category": "phyto",
+            "unit": "\u00b5g",
+            "value": 799.08,
+            "fixed": false
+          },
+          {
+            "key": "cinnamic",
+            "name": "Trans-cinnamic acid",
+            "category": "phyto",
+            "unit": "\u00b5g",
+            "value": 311.4,
+            "fixed": false
+          },
+          {
+            "key": "hippuric",
+            "name": "Hippuric acid",
+            "category": "phyto",
+            "unit": "\u00b5g",
+            "value": 27.27,
+            "fixed": false
+          },
+          {
+            "key": "stachydrine",
+            "name": "Stachydrine",
+            "category": "phyto",
+            "unit": "\u00b5g",
+            "value": 12.46,
+            "fixed": false
+          },
+          {
+            "key": "malvidin",
+            "name": "Malvidin 3-glucoside (Oenin)",
+            "category": "phyto",
+            "unit": "\u00b5g",
+            "value": 2.65,
+            "fixed": false
+          }
+        ],
+        "measuredGroups": {
+          "Macronutrients": 7,
+          "Vitamins and cofactors": 16,
+          "Minerals": 16,
+          "Fatty acids": 43,
+          "Phytonutrients": 269
+        }
       }
     ]
   },

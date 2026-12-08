@@ -5,9 +5,10 @@
     { id: 'mineral', label: 'Minerals' },
     { id: 'macro', label: 'Macronutrients' },
     { id: 'fat', label: 'Fatty Acids' },
+    { id: 'phyto', label: 'Phytonutrients' },
   ];
 
-  const categoryNames = { vitamin: 'Vitamin', mineral: 'Mineral', macro: 'Macronutrient', fat: 'Fatty acid' };
+  const categoryNames = { vitamin: 'Vitamin', mineral: 'Mineral', macro: 'Macronutrient', fat: 'Fatty acid', phyto: 'Phytonutrient' };
   const visibleRowsWhenLocked = 4;
 
   function escapeHtml(value) {
@@ -40,6 +41,14 @@
     const extraRows = (project.extraNutrients || [])
       .map((extra) => ({ ...extra, measured: extra.value }));
     return measuredRows.concat(extraRows);
+  }
+
+  function measuredCount(project, food) {
+    if (project.measuredCountLabel) return project.measuredCountLabel;
+    if (project.measuredGroups) {
+      return String(Object.values(project.measuredGroups).reduce((total, count) => total + count, 0));
+    }
+    return String(buildRows(project, food).length);
   }
 
   const shareIcon = '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l5 5l-5 5"/><path d="M20 10H10a6 6 0 0 0 -6 6v3"/></svg>';
@@ -100,6 +109,7 @@
         <div class="panel-body">
           <h3 class="panel-title">${escapeHtml(project.productName)}</h3>
           <p class="panel-subtitle">${subtitle}</p>
+          <p class="panel-measured"><strong>${escapeHtml(measuredCount(project, food))} nutrients measured</strong> · ${allRows.length} highlighted here</p>
 
           <div class="panel-serving">
             <label for="serving-${project.id}">Serving size</label>
@@ -268,5 +278,5 @@
     return buildRows(project, food).length;
   }
 
-  window.NutrientPanel = { render, countRows };
+  window.NutrientPanel = { render, countRows, measuredCount };
 })();
